@@ -1,0 +1,10 @@
+{
+  "name": "Mon Église",
+  "short_name": "Mon Église",
+  "description": "Gestion et communication de votre communauté",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#174f91",
+  "icons": []
+}
