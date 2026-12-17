@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#174f91">
+  <meta name="description" content="Mon Église — plateforme de gestion et de communication pour les communautés chrétiennes.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>Mon Église</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon">✝</div><div><strong>MON ÉGLISE</strong><small id="sideChurch">Votre communauté</small></div></div>
+      <nav id="nav">
+        <button class="nav-item active" data-page="dashboard">▦ <span>Tableau de bord</span></button>
+        <button class="nav-item" data-page="members">♙ <span>Membres</span></button>
+        <button class="nav-item" data-page="structures">⌂ <span>Structures & comités</span></button>
+        <button class="nav-item" data-page="activities">▦ <span>Activités & programmes</span></button>
+        <button class="nav-item" data-page="announcements">◉ <span>Annonces & infos</span></button>
+        <button class="nav-item" data-page="settings">⚙ <span>Paramètres de l'église</span></button>
+      </nav>
+      <div class="sidebar-bottom"><span class="dot"></span> Espace de démonstration</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Ouvrir le menu">☰</button>
+        <div><strong id="pageTitle">Tableau de bord</strong><small id="churchLabel">Mon Église</small></div>
+        <button class="profile" id="profileBtn" title="Profil">●</button>
+      </header>
+
+      <section id="page-dashboard" class="page active">
+        <div class="welcome">
+          <div><p class="eyebrow">ESPACE DE VOTRE COMMUNAUTÉ</p><h1>Bienvenue dans <span id="welcomeChurch">Mon Église</span></h1><p>Retrouvez ici les informations essentielles de votre communauté.</p></div>
+          <div class="welcome-mark">✝</div>
+        </div>
+        <div class="stats">
+          <article class="stat-card"><span>Membres enregistrés</span><strong id="memberCount">0</strong><small>Dans cet espace</small></article>
+          <article class="stat-card"><span>Programmes</span><strong id="activityCount">0</strong><small>Activités ajoutées</small></article>
+          <article class="stat-card"><span>Annonces</span><strong id="announcementCount">0</strong><small>Messages publiés</small></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">ACCÈS RAPIDE</p><h2>Que souhaitez-vous gérer ?</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-go="members"><b>♙</b><strong>Membres</strong><small>Annuaire et inscriptions</small></button>
+          <button class="quick-card" data-go="structures"><b>⌂</b><strong>Structures & comités</strong><small>Organisation de l'église</small></button>
+          <button class="quick-card" data-go="activities"><b>▦</b><strong>Activités & programmes</strong><small>Cultes, réunions, formations</small></button>
+          <button class="quick-card" data-go="announcements"><b>◉</b><strong>Annonces & infos</strong><small>Communiqués et informations</small></button>
+        </div>
+        <div class="notice"><strong>À savoir</strong><p>Cette première version est une démonstration locale. Les données sont enregistrées dans ce navigateur uniquement. Pour une utilisation réelle par plusieurs membres et appareils, il faudra connecter une base de données sécurisée et un système de comptes.</p></div>
+      </section>
+
+      <section id="page-members" class="page">
+        <div class="section-heading"><div><p class="eyebrow">COMMUNAUTÉ</p><h1>Membres</h1><p>Enregistrez les membres de votre église.</p></div><button class="primary" id="addMemberBtn">＋ Ajouter un membre</button></div>
+        <div class="toolbar"><input id="memberSearch" placeholder="Rechercher un membre…" aria-label="Rechercher un membre"></div>
+        <div class="table-wrap"><table><thead><tr><th>Nom et prénom</th><th>Téléphone</th><th>Quartier</th><th>Groupe / comité</th></tr></thead><tbody id="membersRows"></tbody></table></div>
+        <p class="empty" id="membersEmpty">Aucun membre enregistré pour le moment.</p>
+      </section>
+
+      <section id="page-structures" class="page">
+        <div class="section-heading"><div><p class="eyebrow">ORGANISATION</p><h1>Structures & comités</h1><p>Organisez les services et les équipes de votre communauté.</p></div><button class="primary" id="addStructureBtn">＋ Ajouter une structure</button></div>
+        <div class="content-grid" id="structuresGrid"></div>
+        <p class="empty" id="structuresEmpty">Aucune structure ajoutée. Vous pouvez commencer par le bureau de l'église.</p>
+      </section>
+
+      <section id="page-activities" class="page">
+        <div class="section-heading"><div><p class="eyebrow">AGENDA</p><h1>Activités & programmes</h1><p>Planifiez les cultes, réunions, campagnes et formations.</p></div><button class="primary" id="addActivityBtn">＋ Ajouter un programme</button></div>
+        <div class="content-grid" id="activitiesGrid"></div>
+        <p class="empty" id="activitiesEmpty">Aucun programme ajouté pour le moment.</p>
+      </section>
+
+      <section id="page-announcements" class="page">
+        <div class="section-heading"><div><p class="eyebrow">COMMUNICATION</p><h1>Annonces & infos</h1><p>Publiez les informations importantes de l'église.</p></div><button class="primary" id="addAnnouncementBtn">＋ Nouvelle annonce</button></div>
+        <div class="content-grid" id="announcementsGrid"></div>
+        <p class="empty" id="announcementsEmpty">Aucune annonce publiée pour le moment.</p>
+      </section>
+
+      <section id="page-settings" class="page">
+        <div class="section-heading"><div><p class="eyebrow">PERSONNALISATION</p><h1>Paramètres de l'église</h1><p>Personnalisez l'espace de votre communauté.</p></div></div>
+        <form id="settingsForm" class="form-card">
+          <label>Nom de l'église<input id="churchNameInput" required placeholder="Ex. Église des Assemblées de Dieu – La Belle"></label>
+          <label>Nom du responsable<input id="leaderInput" placeholder="Nom et prénom du responsable"></label>
+          <label>Ville / quartier<input id="locationInput" placeholder="Ex. Kaya, secteur…"></label>
+          <label>Couleur principale<select id="colorInput"><option value="#174f91">Bleu</option><option value="#176b68">Vert canard</option><option value="#6b4aa1">Violet</option></select></label>
+          <button class="primary" type="submit">Enregistrer les paramètres</button>
+        </form>
+        <div class="notice"><strong>Protection des données</strong><p>Ne saisissez pas encore de données confidentielles ou sensibles. Cette maquette ne possède pas de connexion sécurisée ni de sauvegarde en ligne.</p></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="itemDialog">
+    <form method="dialog" id="itemForm">
+      <div class="dialog-head"><h2 id="dialogTitle">Ajouter</h2><button class="close" value="cancel" aria-label="Fermer">×</button></div>
+      <div id="dialogFields" class="dialog-fields"></div>
+      <div class="dialog-actions"><button class="secondary" value="cancel">Annuler</button><button class="primary" id="saveItemBtn" value="default">Enregistrer</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
